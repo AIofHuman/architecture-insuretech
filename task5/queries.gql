@@ -1,0 +1,69 @@
+# Минимальная информация о клиенте (аналог GET /clients/{id}):
+query {
+  client(id: "123") {
+    id
+    name
+    age
+  }
+}
+
+
+# Клиент с документами (объединяет 2 REST-запроса):
+query {
+  client(id: "123") {
+    id
+    name
+    documents {
+      type
+      number
+      issueDate
+    }
+  }
+}
+
+#Полная информация о клиенте (объединяет все REST-запросы):
+query {
+  client(id: "123") {
+    id
+    name
+    age
+    documents {
+      id
+      type
+      number
+      issueDate
+      expiryDate
+    }
+    relatives {
+      id
+      relationType
+      name
+      age
+    }
+  }
+}
+
+# Отдельный запрос только для документов (аналог GET /clients/{id}/documents):
+graphql
+query {
+  documents(clientId: "123") {
+    type
+    number
+    issueDate
+  }
+}
+
+# Комбинированный запрос с фильтрацией данных:
+query {
+  client(id: "123") {
+    name
+    documents {
+      type
+      number
+    }
+  }
+  relatives(clientId: "123") {
+    name
+    relationType
+  }
+}
